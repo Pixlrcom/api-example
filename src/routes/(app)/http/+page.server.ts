@@ -12,7 +12,7 @@ async function upload(file: File) {
 }
 
 export const actions = {
-    open: async ({ url, request }) => {
+    openInExpress: async ({ url, request }) => {
         const formData = await request.formData();
         const image = formData.get('file') as File;
 
@@ -28,6 +28,24 @@ export const actions = {
         const token = await createToken(payload);
 
         throw redirect(303, `https://pixlr.com/express/?token=${token}`);
+    },
+
+    openInEditor: async ({ url, request }) => {
+        const formData = await request.formData();
+        const image = formData.get('file') as File;
+
+        await upload(image);
+
+        const payload = {
+            mode: 'http',
+            follow: true,
+            openUrl: `${url.origin}/upload/${image.name}`,
+            saveUrl: `${url.origin}/http?/save`
+        } as PixlrPayloadJWT;
+
+        const token = await createToken(payload);
+
+        throw redirect(303, `https://pixlr.com/editor/?token=${token}`);
     },
 
     save: async ({ request }) => {

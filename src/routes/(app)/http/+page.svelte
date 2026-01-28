@@ -8,7 +8,7 @@
     <div>
         <p>Select an image and we will post it to the Pixlr API</p>
 
-        <form method="post" enctype="multipart/form-data" action="?/open">
+        <form method="post" enctype="multipart/form-data">
             <label class="button">
                 <input
                     type="file"
@@ -20,7 +20,8 @@
                 {file ?? ""}
             </label>
 
-            <button class="button" disabled={!file}>Open in Pixlr</button>
+            <button class="button" formaction="?/openInExpress" disabled={!file}>Open in Express</button>
+            <button class="button" formaction="?/openInEditor" disabled={!file}>Open in Editor</button>
         </form>
     </div>
 
