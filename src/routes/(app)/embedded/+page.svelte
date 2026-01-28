@@ -3,11 +3,12 @@
 
     import FileInput from "$lib/FileInput.svelte";
     import FileImage from "$lib/FileImage.svelte";
-    import { Editor } from "@pixlrlte/pixlr-sdk";
+    import { Editor, Express } from "@pixlrlte/pixlr-sdk";
 
     let currentFiles: { open: boolean, file: File}[] = [];
     let frame: HTMLIFrameElement;
     let editor: Editor;
+    let express: Express;
 
     function filesChanged(e: Event) {
         const files = (e.target as HTMLInputElement)?.files;
@@ -21,14 +22,15 @@
     }
 
     async function openFile(file: File, idx: number) {
-        if (!editor) {
-            editor = await Editor.connect(data.token, frame);
+        if (!express) {
+            express = await Express.connect(data.token, frame);
         }
 
         currentFiles[idx].open = true;
 
-        for await (const newFile of editor.open(file)) {
-            currentFiles[idx] = { open: true, file: newFile };
+        for await (const newFile of express.open(file)) {
+            // Handle the updated file (e.g., after edits)
+            currentFiles[idx] = { open: true, file: newFile as File };
         }
 
         currentFiles[idx].open = false;
